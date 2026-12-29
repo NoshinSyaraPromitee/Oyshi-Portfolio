@@ -1,0 +1,10 @@
+/* One photo grid for headshots, modelling, makeup, co-stars and competitions. --cols sets the row length. */
+.photo-grid { --gap: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.photo-grid > * { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); aspect-ratio: 4 / 5; }
+
+@media (max-width: 900px) {
+  .photo-grid > * { width: calc((100% - var(--gap)) / 2); }
+}
+
+.awards__group + .awards__group { margin-top: 3.5rem; }
+.awards__name { margin: 0 0 1.4rem; font-size: clamp(1.4rem, 2.4vw, 2rem); font-style: italic; font-weight: 400; text-align: center; }

@@ -1,4 +1,4 @@
-import { image } from '../utils/image';
+import { cld2 } from '../utils/cld';
 
 export const profile = {
   firstName: 'Sadiya',
@@ -7,7 +7,7 @@ export const profile = {
   since: 'Born for the spotlight',
   tagline: 'Actress, model and theatre artist bringing stage-trained depth to every frame.',
   bio: [
-    'Sadiya Tabassum Oyshi is an actress and model whose work spans films, television dramas, YouTube series and OVCs. A student of Theatre at Jagannath University, she brings the discipline and presence of the stage to every role she takes on.',
+    'Sadiya Tabassum Oyshi is an actress and model whose work spans films, television dramas, YouTube series and brand films. A student of Theatre at Jagannath University, she brings the discipline and presence of the stage to every role she takes on.',
     'Audiences also know her from television reality shows, while her face fronts advertisements, posters, fashion campaigns and editorial photoshoots that celebrate elegance, culture and modern femininity.',
   ],
   education: {
@@ -16,10 +16,17 @@ export const profile = {
     institute: 'Jagannath University, Dhaka',
     url: 'https://www.facebook.com/Jagannath.University.Dhaka',
   },
+  /* The first screen: she changes look every few seconds. */
+  looks: [
+    { title: 'Stage', src: cld2('v1798562943/cut_stage.png', 1100) },
+    { title: 'Saree', src: cld2('v1798562946/cut_twirl.png', 900) },
+    { title: 'Drama', src: cld2('v1798564456/cut_western.png', 1000) },
+    { title: 'Rap', src: cld2('v1798562944/cut_rapper.png', 900) },
+    { title: 'Dance', src: cld2('v1798562946/cut_dance.png', 900) },
+  ],
   cutouts: {
-    hero: image('cutouts/hero.png', 1400),
-    about: image('cutouts/about.png', 1200),
-    contact: image('cutouts/contact.png', 1200),
+    mirror: cld2('v1798562942/cut_saree.png', 900),
+    callsheet: cld2('v1798564456/cut_western.png', 1000),
   },
   contact: {
     email: 'sadiyaoyshi1408@gmail.com',

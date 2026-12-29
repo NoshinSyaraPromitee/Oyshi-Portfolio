@@ -1,17 +1,12 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase, TABLE } from '../lib/supabase';
 import { defaults } from '../content/defaults';
-import { deepMerge } from '../content/ContentContext';
+import { mergeSaved } from '../content/ContentContext';
 import { pages, allPages, pagesUsingKey } from './schema';
 import Field, { getPath, setPath } from './fields';
 import './admin.css';
 
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const isObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
-const withDefaults = (key, saved) => {
-  if (saved == null) return clone(defaults[key]);
-  return clone(deepMerge(defaults[key], saved));
-};
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -138,11 +133,12 @@ function Editor({ session }) {
       .from(TABLE)
       .select('key, data')
       .then(({ data, error }) => {
-        if (error) setLoadError(error.message);
+        /* Never open the editor on defaults after a failed load: saving would overwrite her real content. */
+        if (error) return setLoadError(error.message);
         const saved = {};
         (data || []).forEach((r) => (saved[r.key] = r.data));
         const all = {};
-        Object.keys(defaults).forEach((k) => (all[k] = withDefaults(k, saved[k])));
+        Object.keys(defaults).forEach((k) => (all[k] = clone(mergeSaved(k, saved[k]))));
         setContent(all);
         setSavedContent(clone(all));
         setEdited(Object.fromEntries(Object.keys(saved).map((k) => [k, true])));
@@ -276,11 +272,10 @@ function Editor({ session }) {
             {page.help && <p className="ed-muted">{page.help}</p>}
           </div>
 
-          {loadError && <p className="ed-error">Could not load your saved changes: {loadError}</p>}
+          {loadError && <p className="ed-error">Could not load your saved changes, so editing is off. Refresh the page to try again. ({loadError})</p>}
 
-          {!content ? (
-            <p className="ed-muted">Loading...</p>
-          ) : (
+          {!content && !loadError && <p className="ed-muted">Loading...</p>}
+          {content && (
             <div className="ed-form">
               {page.fields.map((f) => (
                 <Field key={f.path || 'root'} field={f} value={getPath(data, f.path)} onChange={(v) => update(page.key, setPath(data, f.path, v))} />

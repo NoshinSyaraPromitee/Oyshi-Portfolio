@@ -1,0 +1,16 @@
+/* Velvet curtains. Closed until the loader is gone (html.is-ready), then they open the show and leave. */
+.curtain { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.curtain__drape {
+  --fold: clamp(46px, 5.4vw, 92px);
+  position: absolute;
+  inset: 0 auto -4%;
+  width: 51%;
+  background: repeating-linear-gradient(90deg, var(--noir) 0, var(--bg-2) calc(var(--fold) * 0.3), var(--noir-3) calc(var(--fold) * 0.46), var(--bg-2) calc(var(--fold) * 0.64), var(--noir) var(--fold));
+  animation: open 2.6s 0.25s cubic-bezier(0.7, 0, 0.15, 1) both;
+}
+.curtain__drape--left { left: 0; transform-origin: 0 0; }
+.curtain__drape--right { right: 0; left: auto; transform-origin: 100% 0; }
+
+html:not(.is-ready) .hero * { animation-play-state: paused; }
+
+@keyframes open { to { transform: scaleX(0); visibility: hidden; } }

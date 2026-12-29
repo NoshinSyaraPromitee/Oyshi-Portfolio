@@ -1,0 +1,25 @@
+/* The site is four colours. Everything else on the site is mixed from them. */
+:root { --bg-1: #4a1150; --bg-2: #7a1246; --glow-1: #ff4682; --glow-2: #786eff; }
+
+/* One lit backdrop behind the whole site */
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(45% 50% at 15% 30%, color-mix(in srgb, var(--glow-1) 32%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 90% 80%, color-mix(in srgb, var(--glow-2) 28%, transparent), transparent 70%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2) 60%, var(--bg-1));
+}
+
+.nav--scrolled { background: color-mix(in srgb, var(--bg-1) 82%, transparent); }
+.nav a { white-space: nowrap; }
+.nav__links a, .nav__quick a { color: var(--ivory); }
+
+.filmstrip { background: color-mix(in srgb, var(--noir-3) 70%, transparent); }
+.filmstrip__track { background-color: var(--noir); }
+
+.photo-tile img, .reel-screen__poster img, .filmstrip__frame--photo img { filter: none; }
+.press__source { background: linear-gradient(transparent, var(--scrim)); }
+.reel-screen__play { background: var(--scrim); }

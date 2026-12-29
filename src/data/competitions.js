@@ -1,5 +1,4 @@
-﻿const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
-const cld = (path, width = 1200) => `${CLD}/f_auto,q_auto,w_${width}/${path}`;
+import { cld } from '../utils/cld';
 
 export const competitions = [
   {

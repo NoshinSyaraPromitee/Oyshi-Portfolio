@@ -1,0 +1,65 @@
+/* Dressing-room mirror: pick a role and she changes look */
+
+.about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+.about__text { margin: 0 0 1.2rem; font-size: 1.05rem; line-height: 1.85; color: var(--mist); }
+.about__signature { margin: 0; font-family: var(--display); font-style: italic; font-size: 2.6rem; line-height: 1.1; color: var(--champagne); }
+
+.vanity { width: min(100%, 27rem); margin-inline: auto; padding-top: 3.5rem; }
+.mirror { position: relative; aspect-ratio: 3 / 4; }
+.mirror::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50vw 50vw 0 0;
+  background: linear-gradient(120deg, #b9813f, #f9e2bd 30%, #c98f4b 55%, #fbe9cc 80%, #b9813f);
+  box-shadow: 0 0 70px rgba(255, 196, 120, 0.65), 0 30px 60px rgba(92, 16, 48, 0.25);
+}
+.mirror__bulbs { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px #ffd27a) drop-shadow(0 0 14px #ffb84d); }
+/* round caps on zero-length dashes draw the bulbs */
+.mirror__bulbs path { fill: none; stroke: #fffaf0; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 0 10; animation: bulbs 2.6s ease-in-out infinite alternate; }
+
+.mirror__glass {
+  position: absolute;
+  inset: 8% 8% 0;
+  overflow: hidden;
+  border-radius: 50vw 50vw 0 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.3) 39% 47%, transparent 48% 52%, rgba(255, 255, 255, 0.2) 53% 56%, transparent 57%), linear-gradient(var(--glow-1), #ffd9c9);
+}
+.mirror__glass img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  clip-path: circle(0 at 50% 45%);
+  transition: clip-path 0.9s var(--ease);
+}
+.mirror__glass img.is-on { z-index: 1; clip-path: circle(100% at 50% 45%); }
+.mirror__her { position: absolute; inset: -9% 0 0; opacity: 0; transform: translateY(4%); transition: opacity 0.5s, transform 0.7s var(--ease); }
+.mirror__her.is-on { opacity: 1; transform: none; }
+.mirror__her .cutout__img { max-width: 100%; object-position: bottom; }
+
+.vanity__shelf {
+  position: relative;
+  margin: 0 -4%;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: #fff1e2;
+  background: linear-gradient(var(--noir-3), var(--noir));
+  box-shadow: 0 16px 30px rgba(92, 16, 48, 0.35);
+}
+.vanity__looks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; margin-top: 1.5rem; }
+.vanity__looks button { min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 999px; transition: background 0.3s, color 0.3s; }
+.vanity__looks button:hover { border-color: var(--champagne); }
+.vanity__looks button[aria-pressed='true'] { background: var(--champagne); color: var(--noir); }
+
+@keyframes bulbs { from { opacity: 0.8; } to { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: minmax(0, 1fr); }
+}

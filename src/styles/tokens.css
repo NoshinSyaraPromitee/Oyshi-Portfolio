@@ -1,13 +1,16 @@
-﻿:root {
-  --noir: #0c0a0b;
-  --noir-2: #141012;
-  --noir-3: #1e181b;
-  --champagne: #e6cfae;
-  --gold: #c9a26b;
-  --rose: #b9788a;
-  --ivory: #f4ece3;
-  --mist: rgba(244, 236, 227, 0.62);
-  --line: rgba(201, 162, 107, 0.22);
+:root {
+  /* backgrounds, mixed from the theme colours in theme.css */
+  --noir: color-mix(in srgb, var(--bg-1) 78%, #12000f);
+  --noir-2: var(--bg-1);
+  --noir-3: color-mix(in srgb, var(--bg-2) 86%, #fff);
+  --scrim: color-mix(in srgb, var(--noir) 82%, transparent);
+  --champagne: #fbdcc4;
+  --gold: #f2bd84;
+  --rose: #ffb0c2;
+  --glint: #fff6e8;
+  --ivory: #fff5ef;
+  --mist: rgba(255, 245, 239, 0.84);
+  --line: rgba(251, 220, 196, 0.34);
   --serif: 'Times New Roman', Times, 'Noto Serif Bengali', serif;
   --sans: 'Times New Roman', Times, 'Noto Serif Bengali', serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

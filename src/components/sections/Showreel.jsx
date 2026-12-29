@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import Reveal from '../ui/Reveal';
 import SectionTitle from '../ui/SectionTitle';
 import ReelScreen from '../ui/ReelScreen';
@@ -26,6 +26,7 @@ export default function Showreel() {
         <SectionTitle title="Showreel" />
         <div className="reel__grid">
           <Reveal className="reel__stage">
+            <div className="reel__glow" style={{ backgroundImage: `url(${drive.thumb(item.id, 400)})` }} aria-hidden="true" />
             <ReelScreen item={item} playing={playing} onPlay={() => setPlaying(true)} />
             <div className="reel__caption">
               <div>

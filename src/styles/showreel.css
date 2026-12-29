@@ -1,4 +1,4 @@
-.reel { background: linear-gradient(to bottom, var(--noir), var(--noir-2)); }
+
 .reel__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);

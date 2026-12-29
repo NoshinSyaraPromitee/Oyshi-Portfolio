@@ -9,7 +9,7 @@ export const press = {
     { value: '2015', text: 'First stepped on stage with Tirondaz Theatre Group, Rangpur Shilpokola Academy' },
     { value: '03', text: 'Lead roles in short films Chakri Chai, Pita Ow Putro and Obidito' },
     { value: 'OTT', text: 'Feature film debut Rokto Rochona, releasing on an OTT platform' },
-    { value: 'TVC', text: 'Commercials for Kriyakarak, plus OVCs for Chhayaa Education, Comfort Cart and JNU Film Festival' },
+    { value: 'Ads', text: 'Brand films for Kriyakarak, Chhayaa Education, Comfort Cart and JNU Film Festival' },
     { value: 'TV', text: 'Talk show appearances on SA TV Shine On and Star Hunt Extra' },
   ],
 };

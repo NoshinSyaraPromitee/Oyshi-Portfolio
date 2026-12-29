@@ -1,9 +1,14 @@
-.rapper {
+.rapper { position: relative; overflow: hidden; }
+.rapper__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(60% 50% at 85% 10%, rgba(185, 120, 138, 0.16), transparent 70%),
-    radial-gradient(50% 40% at 10% 90%, rgba(70, 130, 160, 0.12), transparent 70%),
-    var(--noir);
+    radial-gradient(45% 50% at 20% 35%, color-mix(in srgb, var(--glow-1) 40%, transparent), transparent 70%),
+    radial-gradient(35% 40% at 90% 80%, color-mix(in srgb, var(--glow-2) 30%, transparent), transparent 70%);
+  animation: rapPulse 6s ease-in-out infinite alternate;
 }
+.rapper .container { position: relative; }
 .rapper__head {
   display: flex;
   align-items: flex-end;
@@ -16,19 +21,25 @@
 .rapper__tagline {
   max-width: 26rem;
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-style: italic;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  line-height: 1.35;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
   color: var(--champagne);
 }
 
+.rapper__front {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
 .rapper__stage {
   position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: 78vh;
+  min-height: clamp(380px, 62vh, 640px);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 80, 90, 0.35);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 30px 90px rgba(255, 60, 120, 0.35);
   background: var(--noir-3);
 }
 .rapper__stage::before {
@@ -36,21 +47,40 @@
   position: absolute;
   inset: 12px;
   z-index: 2;
-  border: 1px solid rgba(230, 207, 174, 0.25);
+  border: 1px solid rgba(255, 210, 200, 0.25);
   pointer-events: none;
 }
-.rapper__stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.rapper__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .rapper__poster { position: absolute; inset: 0; width: 100%; padding: 0; cursor: pointer; }
 .rapper__poster:disabled { cursor: default; }
 .rapper__poster img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
-  filter: brightness(0.8) contrast(1.05);
-  transition: transform 1.4s var(--ease), filter 0.8s;
+  object-position: center 30%;
+  transition: transform 1.6s var(--ease);
 }
-.rapper__poster:hover img { transform: scale(1.03); filter: brightness(0.95); }
+.rapper__poster:hover img { transform: scale(1.04); }
+.rapper__side { min-height: 100%; }
+.rapper__side .photo-tile { height: 100%; margin: 0; }
+.rapper__side .photo-tile img { height: 100%; object-fit: cover; }
+
+.rapper__eq {
+  position: absolute;
+  right: 1.6rem;
+  top: 1.6rem;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 28px;
+}
+.rapper__eq i { width: 4px; height: 100%; background: var(--champagne); transform-origin: bottom; animation: eq 1.1s ease-in-out infinite; }
+.rapper__eq i:nth-child(2) { animation-delay: -0.4s; }
+.rapper__eq i:nth-child(3) { animation-delay: -0.7s; }
+.rapper__eq i:nth-child(4) { animation-delay: -0.2s; }
+.rapper__eq i:nth-child(5) { animation-delay: -0.9s; }
+
 .rapper__play {
   position: absolute;
   top: 50%;
@@ -64,11 +94,9 @@
   border-radius: 50%;
   border: 1px solid var(--champagne);
   color: var(--champagne);
-  background: rgba(12, 10, 11, 0.45);
+  background: var(--scrim);
   backdrop-filter: blur(6px);
-  transition: background 0.5s, color 0.5s;
 }
-.rapper__poster:hover .rapper__play { background: var(--gold); color: var(--noir); }
 .rapper__soon {
   position: absolute;
   left: 1.6rem;
@@ -77,17 +105,23 @@
   padding: 0.55rem 1.1rem;
   border: 1px solid var(--champagne);
   border-radius: 999px;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--champagne);
-  background: rgba(12, 10, 11, 0.55);
+  background: var(--scrim);
   backdrop-filter: blur(6px);
 }
 .rapper__open { display: inline-block; margin-top: 1rem; color: var(--champagne); }
-.rapper__photos { margin-top: 2.5rem; }
 
-@media (max-width: 760px) {
-  .rapper__stage { aspect-ratio: 4 / 5; }
-  .rapper__play { width: 4.4rem; height: 4.4rem; }
+.rapper__more { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.rapper__more-title { margin: 0; font-family: var(--display); font-style: italic; font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.8rem); line-height: 1.1; }
+
+@keyframes eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+@keyframes rapPulse { from { opacity: 0.7; } to { opacity: 1; } }
+
+@media (max-width: 860px) {
+  .rapper__front { grid-template-columns: 1fr; }
+  .rapper__stage { min-height: 0; aspect-ratio: 4 / 5; }
+  .rapper__side .photo-tile { aspect-ratio: 4 / 5; }
 }

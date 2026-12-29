@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import ArrowButton from './ArrowButton';
 import { fallback } from '../../utils/fallback';
 
@@ -19,16 +19,11 @@ export default function Lightbox({ item, close, next, prev }) {
   }, [item, close, next, prev]);
 
   if (!item) return null;
-  const isVideo = item.type === 'video';
 
   return (
     <div className="lightbox" role="dialog" aria-modal="true" onClick={close}>
       <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
-        {isVideo ? (
-          <video key={item.src} src={item.src} poster={item.poster} controls autoPlay playsInline />
-        ) : (
-          <img key={item.src} src={item.src} alt={item.title} onError={fallback()} />
-        )}
+        <img key={item.src} src={item.src} alt={item.title} onError={fallback()} />
         <div className="lightbox__bar">
           <p>
             {item.title}

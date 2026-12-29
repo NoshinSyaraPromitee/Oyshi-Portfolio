@@ -1,10 +1,10 @@
-﻿import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { supabase, TABLE } from '../lib/supabase';
 import { defaults } from './defaults';
 
 const isObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
-export const deepMerge = (base, saved) => {
+const deepMerge = (base, saved) => {
   if (!isObject(base) || !isObject(saved)) return saved;
   const out = { ...base };
   Object.keys(saved).forEach((k) => {
@@ -13,11 +13,27 @@ export const deepMerge = (base, saved) => {
   return out;
 };
 
-export const mergeContent = (rows = []) => {
+/* Older saved videos may still say TVC or OVC: show them all as advertisements. */
+const isOldAd = (v) => /^(tvc|ovc)s?$/i.test((v || '').trim());
+const cleanReel = (items) =>
+  items.map((r) => ({
+    ...r,
+    category: r.category === 'ovc' ? 'ads' : r.category,
+    type: isOldAd(r.type) ? 'Advertisement' : r.type,
+    meta: /^(television|online video) commercial$/i.test(r.meta || '') ? 'Brand film' : r.meta,
+  }));
+
+/* One saved page merged over its default. The site and the editor both use this. */
+export const mergeSaved = (key, saved) => {
+  if (saved == null) return defaults[key];
+  const merged = deepMerge(defaults[key], saved);
+  return key === 'reel' && Array.isArray(merged) ? cleanReel(merged) : merged;
+};
+
+const mergeContent = (rows) => {
   const content = { ...defaults };
   rows.forEach(({ key, data }) => {
-    if (!(key in defaults) || data == null) return;
-    content[key] = deepMerge(defaults[key], data);
+    if (key in defaults) content[key] = mergeSaved(key, data);
   });
   return content;
 };

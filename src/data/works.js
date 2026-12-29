@@ -1,20 +1,15 @@
 import { drive } from '../utils/drive';
-
-const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
-const cld = (path, width = 900) => `${CLD}/f_auto,q_auto,w_${width}/${path}`;
-
-const CLD2 = 'https://res.cloudinary.com/nwq5sdgj/image/upload';
-const cld2 = (path, width = 900) => `${CLD2}/f_auto,q_auto,w_${width}/${path}`;
+import { cld, cld2 } from '../utils/cld';
 
 export const categories = [
   { id: 'tv', label: 'Web and TV Series', ratio: 'landscape' },
   { id: 'reality', label: 'Reality Shows', ratio: 'landscape' },
   { id: 'talk', label: 'Talk Shows', ratio: 'landscape' },
-  { id: 'ovc', label: 'OVC', ratio: 'landscape' },
-  { id: 'ads', label: 'TVC and Ads', ratio: 'landscape' },
+
+  { id: 'ads', label: 'Brand Films', ratio: 'landscape' },
   { id: 'movies', label: 'Movies', ratio: 'portrait' },
   { id: 'youtube', label: 'YouTube Series', ratio: 'landscape' },
-  { id: 'print', label: 'Print Ads', ratio: 'portrait' },
+  { id: 'print', label: 'Print Campaigns', ratio: 'portrait' },
   { id: 'posters', label: 'Posters', ratio: 'portrait' },
 ];
 
@@ -37,19 +32,19 @@ export const extra = {
       role: 'Lead Role - Aparna',
       meta: 'A film by Jakir Hassan | Producer Syed Twaha Bin Hasan',
       platform: 'Official Teaser',
-      image: cld('v1792751667/Aparna.jpg'),
+      image: cld('v1792751667/Aparna.jpg', 900),
       link: 'https://www.facebook.com/share/v/1FjeDAdjAR/',
     },
   ],
   youtube: [],
   print: [
-    { title: 'Drinko', year: 'Print Campaign', role: 'Model', meta: 'Summer drinks campaign', platform: 'Drinko', image: cld2('v1798555995/drinko_advertising.jpg'), link: '' },
+    { title: 'Drinko', year: 'Print Campaign', role: 'Model', meta: 'Summer drinks campaign', platform: 'Drinko', image: cld2('v1798555995/drinko_advertising.jpg', 900), link: '' },
   ],
   posters: [
-    { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751667/Aparna.jpg'), link: '' },
-    { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751718/aparna_2.jpg'), link: '' },
-    { title: 'School Life', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1791989248/schoollife.jpg'), link: '' },
-    { title: 'Official Poster', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1791989247/poster1.jpg'), link: '' },
+    { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751667/Aparna.jpg', 900), link: '' },
+    { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751718/aparna_2.jpg', 900), link: '' },
+    { title: 'School Life', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1791989248/schoollife.jpg', 900), link: '' },
+    { title: 'Official Poster', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1791989247/poster1.jpg', 900), link: '' },
   ],
 };
 

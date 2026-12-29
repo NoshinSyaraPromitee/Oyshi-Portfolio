@@ -1,0 +1,50 @@
+:root { --display: 'Cormorant Garamond', 'Times New Roman', Times, 'Noto Serif Bengali', serif; }
+
+main { overflow-x: clip; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Reading progress. Browsers without scroll timelines simply do not show it. */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--champagne), var(--rose));
+    transform-origin: left;
+    pointer-events: none;
+    animation: progress linear both;
+    animation-timeline: scroll();
+  }
+}
+@keyframes progress { from { transform: scaleX(0); } }
+
+.section-title__heading { font-family: var(--display); font-size: clamp(3rem, 7vw, 6rem); font-weight: 400; }
+.section-title__heading .gold-text {
+  background-image: linear-gradient(90deg, var(--gold), var(--champagne) 25%, var(--glint) 45%, var(--rose) 65%, var(--champagne) 85%, var(--gold));
+  background-size: 200% 100%;
+  animation: shimmer 7s linear infinite;
+}
+.section-title { position: relative; }
+.section-title::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 1px;
+  margin-top: 0.9rem;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transition: width 1.4s 0.3s var(--ease);
+}
+.section-title.is-visible::after { width: min(220px, 40%); }
+
+.photo-tile img, .media-tile img { transition: transform 1.2s var(--ease), filter 0.8s; }
+.photo-tile:hover img, .media-tile:hover img { transform: scale(1.06); }

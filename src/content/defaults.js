@@ -28,19 +28,3 @@ export const defaults = {
   press,
   rapper,
 };
-
-export const sections = [
-  { key: 'profile', label: 'Profile, About and Contact' },
-  { key: 'marquee', label: 'Film strip' },
-  { key: 'reel', label: 'Showreel videos' },
-  { key: 'works', label: 'Work: movies, posters, tabs' },
-  { key: 'rapper', label: 'Rapper' },
-  { key: 'headshots', label: 'Headshots' },
-  { key: 'modelling', label: 'Modelling' },
-  { key: 'albums', label: 'Photoshoots' },
-  { key: 'makeup', label: 'Makeup' },
-  { key: 'theatre', label: 'Theatre' },
-  { key: 'costars', label: 'Co-stars' },
-  { key: 'competitions', label: 'Competition' },
-  { key: 'press', label: 'Press' },
-];

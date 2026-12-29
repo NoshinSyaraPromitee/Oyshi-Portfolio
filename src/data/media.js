@@ -6,9 +6,7 @@
 const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
 
 export const media = {
-  'cutouts/hero.png': `${CLD}/v1791988297/hero.png`,
-  'cutouts/about.png': `${CLD}/v1791988296/about.png`,
-  'cutouts/contact.png': `${CLD}/v1791988299/contact.png`,
+
 
   'shoots/white-1.jpg': `${CLD}/v1791988216/white-1.jpg`,
   'shoots/white-2.jpg': `${CLD}/v1791988219/white-2.jpg`,

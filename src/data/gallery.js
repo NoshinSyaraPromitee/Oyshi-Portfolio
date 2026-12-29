@@ -1,24 +1,19 @@
 import { image } from '../utils/image';
-
-const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
-const cld = (path, width = 1400) => `${CLD}/f_auto,q_auto,w_${width}/${path}`;
-
-const CLD2 = 'https://res.cloudinary.com/nwq5sdgj/image/upload';
-const cld2 = (path, width = 1400) => `${CLD2}/f_auto,q_auto,w_${width}/${path}`;
+import { cld, cld2 } from '../utils/cld';
 
 const shootPhoto = (album, n) => image(`shoots/${album}-${n}.jpg`);
 
 export const modelling = [
-  { type: 'image', src: cld('v1791988073/lookbook-1.jpg'), title: 'Lookbook', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/studio-1.jpg'), title: 'Emerald', label: 'Studio Portfolio', span: 'tall' },
-  { type: 'image', src: cld('v1791988073/lookbook-2.jpg'), title: 'Soft Ivory', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/lookbook-3.jpg'), title: 'Floral Edit', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988075/lookbook-4.jpg'), title: 'Street Ready', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/studio-2.jpg'), title: 'Profile', label: 'Studio Portfolio', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/lookbook-5.jpg'), title: 'Rose Print', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/studio-3.jpg'), title: 'Poise', label: 'Studio Portfolio', span: 'tall' },
-  { type: 'image', src: cld('v1791988074/lookbook-6.jpg'), title: 'Orchid', label: 'Fashion Retail', span: 'tall' },
-  { type: 'image', src: cld('v1791988075/studio-4.jpg'), title: 'Star Hunt', label: 'Grooming Round', span: 'tall' },
+  { type: 'image', src: cld('v1791988073/lookbook-1.jpg'), title: 'Lookbook', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988074/studio-1.jpg'), title: 'Emerald', label: 'Studio Portfolio' },
+  { type: 'image', src: cld('v1791988073/lookbook-2.jpg'), title: 'Soft Ivory', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988074/lookbook-3.jpg'), title: 'Floral Edit', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988075/lookbook-4.jpg'), title: 'Street Ready', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988074/studio-2.jpg'), title: 'Profile', label: 'Studio Portfolio' },
+  { type: 'image', src: cld('v1791988074/lookbook-5.jpg'), title: 'Rose Print', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988074/studio-3.jpg'), title: 'Poise', label: 'Studio Portfolio' },
+  { type: 'image', src: cld('v1791988074/lookbook-6.jpg'), title: 'Orchid', label: 'Fashion Retail' },
+  { type: 'image', src: cld('v1791988075/studio-4.jpg'), title: 'Star Hunt', label: 'Grooming Round' },
 ];
 
 /* Replace these with your headshot Cloudinary links */
@@ -39,6 +34,15 @@ const album = (id, label, count, more = []) => ({
 });
 
 export const albums = [
+  album('redwhite', 'Red and White', 0, [
+    'v1798556516/traditional_1.jpg',
+    'v1798556516/traditional_2.jpg',
+    'v1798556515/traditional_3.jpg',
+    'v1798556515/tradtioal_3.jpg',
+    'v1798556514/tradtional_4.jpg',
+    'v1798556513/traditonal_5.jpg',
+    'v1798556513/tradtional_6.jpg',
+  ]),
   album('noir', 'Studio Noir', 11),
   album('starhunt', 'Star Hunt Glam', 7),
   album('saree', 'Saree Stories', 5, ['v1798555996/tranditional.jpg']),
@@ -46,4 +50,5 @@ export const albums = [
   album('western', 'White Western', 0, ['v1798555993/whiste_wester_elegant.jpg', 'v1798555994/white_western_fiesce.jpg', 'v1798555995/White_western.jpg']),
   album('denim', 'Stage and Denim', 5),
   album('candid', 'Candid Light', 6),
+  album('bts', 'Behind the Scenes', 0, ['v1798556509/shooting_moments.jpg', 'v1798556511/interview.jpg']),
 ];

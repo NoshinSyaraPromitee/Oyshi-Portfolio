@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRive } from '@rive-app/react-canvas';
 import { useContent, useContentReady } from '../../content/ContentContext';
 
@@ -31,6 +31,7 @@ export default function Loader() {
   useEffect(() => {
     document.body.style.overflow = hiding ? '' : 'hidden';
     if (!hiding) return;
+    document.documentElement.classList.add('is-ready');
     const t = setTimeout(() => setGone(true), 900);
     return () => clearTimeout(t);
   }, [hiding]);

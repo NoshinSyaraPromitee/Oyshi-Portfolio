@@ -1,0 +1,91 @@
+/* Prints hanging from a dotted line, scrolled sideways */
+.rail__head { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.2rem; }
+.rail__arrows { display: flex; flex: none; gap: 0.7rem; }
+
+.rail__track {
+  --sway: 0deg;
+  /* run to both edges of the screen */
+  margin-inline: calc(50% - 50vw);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+}
+.rail__track:active { cursor: grabbing; }
+.rail__track::-webkit-scrollbar { display: none; }
+
+.rail__line {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+  width: max-content;
+  padding: 26px max(var(--gutter), calc(50vw - var(--max) / 2)) 3rem;
+}
+.rail__line::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0 auto;
+  height: 6px;
+  background: radial-gradient(circle, var(--gold) 2.4px, transparent 3px) 0 0 / 18px 6px repeat-x;
+}
+
+.rail__print {
+  position: relative;
+  flex: none;
+  padding: 0;
+  transform: rotate(var(--sway));
+  transform-origin: 50% -14px;
+}
+.rail__print:nth-child(even) { transform: rotate(calc(var(--sway) * 0.65)); }
+.rail__print:nth-child(3n) { transform: rotate(calc(var(--sway) * 1.25)); }
+/* the clip that holds each print */
+.rail__print::before {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  z-index: 2;
+  width: 12px;
+  height: 34px;
+  margin-left: -6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b9813f, #f7dcc0 50%, #b9813f);
+  box-shadow: 0 4px 8px rgba(30, 0, 20, 0.4);
+}
+
+.rail__paper {
+  display: block;
+  padding: 10px 10px 0;
+  background: #fff8f4;
+  box-shadow: 0 24px 44px rgba(30, 0, 20, 0.38);
+}
+.rail__paper img {
+  width: auto;
+  max-width: 78vw;
+  height: clamp(300px, 34vw, 440px);
+  min-width: 180px;
+  object-fit: cover;
+  user-select: none;
+}
+.rail__print:nth-child(3n + 2) img { height: clamp(260px, 29vw, 370px); }
+.rail__name {
+  display: block;
+  padding: 0.5rem 0 0.6rem;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: #3a0d22;
+}
+.rail__print:focus-visible { outline: 2px solid var(--champagne); outline-offset: 6px; }
+
+@media (max-width: 640px) {
+  .rail__track { scroll-snap-type: x proximity; }
+  .rail__print { scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail__print, .rail__print:nth-child(n) { transform: none; }
+}

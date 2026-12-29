@@ -22,8 +22,8 @@ export const CATEGORY_OPTIONS = [
   { value: 'intro', label: 'Introduction (showreel only)' },
   { value: 'tv', label: 'Web and TV Series' },
   { value: 'reality', label: 'Reality Shows' },
-  { value: 'ovc', label: 'OVC' },
-  { value: 'ads', label: 'TVC and Ads' },
+
+  { value: 'ads', label: 'Brand Films (advertisements)' },
   { value: 'movies', label: 'Movies' },
   { value: 'youtube', label: 'YouTube Series' },
 ];
@@ -42,7 +42,7 @@ export const pages = [
           { path: 'lastName', type: 'text', label: 'Last name' },
           { path: 'fullName', type: 'text', label: 'Full name', help: 'Used in small text around the site.' },
           { path: 'tagline', type: 'textarea', label: 'Short line under her name' },
-          { path: 'cutouts.hero', type: 'image', label: 'Main photo', keepPng: true },
+          { path: 'looks', type: 'photos', label: 'Cutouts that take turns', help: 'Use PNG photos with the background removed.', captions: [{ key: 'title', label: 'Name' }], keepPng: true },
         ],
       },
       {
@@ -58,7 +58,7 @@ export const pages = [
         title: 'About',
         fields: [
           { path: 'bio', type: 'textlist', multiline: true, label: 'About text', help: 'Each box is one paragraph.', addLabel: 'Add a paragraph' },
-          { path: 'cutouts.about', type: 'image', label: 'About photo', keepPng: true },
+          { path: 'cutouts.mirror', type: 'image', label: 'About photo', keepPng: true },
           { path: 'since', type: 'text', label: 'Small text beside the photo' },
           { path: 'education.subject', type: 'text', label: 'Studying' },
           { path: 'education.institute', type: 'text', label: 'University' },
@@ -72,7 +72,7 @@ export const pages = [
           { path: 'contact.email', type: 'text', label: 'Email' },
           { path: 'contact.phone', type: 'text', label: 'Phone' },
           { path: 'contact.address', type: 'text', label: 'Based in' },
-          { path: 'cutouts.contact', type: 'image', label: 'Contact photo', keepPng: true },
+          { path: 'cutouts.callsheet', type: 'image', label: 'Contact photo', keepPng: true },
           {
             path: 'socials',
             type: 'cards',
@@ -92,7 +92,7 @@ export const pages = [
     group: 'Photos',
     items: [
       { id: 'headshots', key: 'headshots', title: 'Headshots', fields: [{ path: '', type: 'photos', captions: photoCaptions }] },
-      { id: 'modelling', key: 'modelling', title: 'Modelling', fields: [{ path: '', type: 'photos', captions: photoCaptions, template: { span: 'tall' } }] },
+      { id: 'modelling', key: 'modelling', title: 'Modelling', fields: [{ path: '', type: 'photos', captions: photoCaptions }] },
       {
         id: 'albums',
         key: 'albums',
@@ -141,7 +141,7 @@ export const pages = [
               { path: 'id', type: 'drive', label: 'Google Drive link', help: 'In Drive: Share, set to "Anyone with the link", then Copy link and paste it here.' },
               { path: 'title', type: 'text', label: 'Title' },
               { path: 'category', type: 'select', label: 'Show under', options: CATEGORY_OPTIONS },
-              { path: 'type', type: 'text', label: 'Type', placeholder: 'e.g. Web Series, TVC' },
+              { path: 'type', type: 'text', label: 'Type', placeholder: 'e.g. Web Series, Advertisement' },
               { path: 'platform', type: 'text', label: 'Channel or brand', placeholder: 'e.g. Hoichoi' },
               { path: 'role', type: 'text', label: 'Her role' },
               { path: 'meta', type: 'text', label: 'Details' },

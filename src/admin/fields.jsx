@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { supabase, BUCKET } from '../lib/supabase';
 
 /* ---------- helpers ---------- */
@@ -271,7 +271,7 @@ function PhotoGrid({ field, value = [], onChange }) {
                 <IconButton title="Remove photo" danger onClick={() => confirmRemove('photo') && onChange(value.filter((_, k) => k !== i))}>&times;</IconButton>
               </div>
             </div>
-            <FilePicker className="ed-photo__change" onFiles={([url]) => update(i, { [imageKey]: url })}>Change photo</FilePicker>
+            <FilePicker className="ed-photo__change" keepPng={field.keepPng} onFiles={([url]) => update(i, { [imageKey]: url })}>Change photo</FilePicker>
             {captions.map((c) => (
               <label key={c.key} className="ed-photo__cap">
                 <small>{c.label}</small>
@@ -284,7 +284,7 @@ function PhotoGrid({ field, value = [], onChange }) {
             ))}
           </div>
         ))}
-        <FilePicker className="ed-photo ed-photo--add" multiple onFiles={(urls) => onChange([...value, ...urls.map(makeItem)])}>
+        <FilePicker className="ed-photo ed-photo--add" multiple keepPng={field.keepPng} onFiles={(urls) => onChange([...value, ...urls.map(makeItem)])}>
           <strong>+</strong>
           <span>Add photos</span>
         </FilePicker>
