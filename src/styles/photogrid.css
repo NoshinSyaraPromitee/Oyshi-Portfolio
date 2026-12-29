@@ -1,4 +1,4 @@
-/* One photo grid for headshots, modelling, makeup, co-stars and competitions. --cols sets the row length. */
+/* One photo grid for modelling, makeup, co-stars and competitions. --cols sets the row length. */
 .photo-grid { --gap: 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
 .photo-grid > * { width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); aspect-ratio: 4 / 5; }
 

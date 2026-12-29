@@ -6,6 +6,7 @@ import Marquee from './components/sections/Marquee';
 import Acts from './components/sections/Acts';
 import Showreel from './components/sections/Showreel';
 import About from './components/sections/About';
+import Headshots from './components/sections/Headshots';
 import Filmography from './components/sections/Filmography';
 import Theatre from './components/sections/Theatre';
 import Awards from './components/sections/Awards';
@@ -27,7 +28,7 @@ export default function App() {
         <Acts />
         <Showreel />
         <About />
-        <PhotoSection name="headshots" title="Headshots" cols={3} />
+        <Headshots />
         <Filmography />
         <Rapper />
         <PhotoSection name="modelling" title="Modelling" cols={5} />

@@ -17,9 +17,9 @@ export const modelling = [
 ];
 
 export const headshots = [
-  { type: 'image', src: cld2('v1798567243/headshot_natural.jpg'), title: 'Natural', label: 'Headshot' },
-  { type: 'image', src: cld2('v1798567243/headshot_dramatic.jpg'), title: 'Dramatic', label: 'Headshot' },
   { type: 'image', src: cld2('v1798567244/headshot_warm.jpg'), title: 'Warm', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567243/headshot_dramatic.jpg'), title: 'Dramatic', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567243/headshot_natural.jpg'), title: 'Natural', label: 'Headshot' },
   { type: 'image', src: cld2('v1798567245/headshot_intense.jpg'), title: 'Intense', label: 'Headshot' },
   { type: 'image', src: cld2('v1798567245/headshot_glamour.jpg'), title: 'Glamour', label: 'Headshot' },
   { type: 'image', src: cld2('v1798567246/headshot_traditional.jpg'), title: 'Traditional', label: 'Headshot' },

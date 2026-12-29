@@ -8,6 +8,10 @@ export default function Contact() {
   const profile = useContent('profile');
   const { contact, socials, cutouts, firstName, fullName } = profile;
 
+  /* WhatsApp wants the country code and no first zero: 01712345678 becomes 8801712345678 */
+  const digits = (contact.phone || '').replace(/\D/g, '').replace(/^(00)?(880)?0?/, '');
+  const links = [...(digits ? [{ label: 'WhatsApp', url: `https://wa.me/880${digits}` }] : []), ...socials];
+
   const rows = [
     { label: 'Email', icon: 'mail', value: contact.email, href: `mailto:${contact.email}` },
     { label: 'Phone', icon: 'phone', value: contact.phone, href: `tel:${contact.phone}` },
@@ -36,7 +40,7 @@ export default function Contact() {
             </dl>
             <div className="sheet__links">
               <a className="sheet__btn sheet__btn--solid" href={`mailto:${contact.email}`} aria-label="Email her"><Icon name="mail" /></a>
-              {socials.map((s) => (
+              {links.map((s) => (
                 <a key={s.label} className="sheet__btn" href={s.url} target="_blank" rel="noreferrer" aria-label={s.label}>
                   {icons[s.label?.toLowerCase()] ? <Icon name={s.label.toLowerCase()} /> : s.label}
                 </a>

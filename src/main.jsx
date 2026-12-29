@@ -22,6 +22,7 @@ import './styles/stacks.css';
 import './styles/theatre.css';
 import './styles/contact.css';
 import './styles/rail.css';
+import './styles/headshots.css';
 import './styles/glam.css';
 import './styles/theme.css';
 import './styles/mobile.css';

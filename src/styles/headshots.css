@@ -1,0 +1,32 @@
+/* Swipe, drag or use the arrows. The middle photo faces you; the others turn away as they leave. */
+.headshots__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.headshots__arrows { display: flex; gap: 0.6rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.headshots__track {
+  --card: clamp(15.5rem, 27vw, 25rem);
+  position: relative;
+  display: flex;
+  gap: clamp(0.6rem, 1.4vw, 1.4rem);
+  overflow-x: auto;
+  padding: 0.5rem calc(50% - var(--card) / 2) 1.5rem;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.headshots__track:active { cursor: grabbing; }
+.headshots__track::-webkit-scrollbar { display: none; }
+.headshots__track .media-tile { flex: 0 0 var(--card); height: auto; aspect-ratio: 4 / 5; scroll-snap-align: center; }
+.headshots__track .media-tile__caption { opacity: 1; transform: none; }
+
+@media (pointer: coarse) {
+  .headshots__track { scroll-snap-type: x mandatory; }
+}
+/* Browsers without scroll timelines show a plain swipe row. */
+@supports (animation-timeline: view(inline)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .headshots__track .media-tile { animation: pose linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes pose {
+  0% { transform: perspective(900px) rotateY(-42deg) scale(0.74); filter: brightness(0.35); }
+  44%, 56% { transform: perspective(900px); filter: brightness(1); }
+  100% { transform: perspective(900px) rotateY(42deg) scale(0.74); filter: brightness(0.35); }
+}
