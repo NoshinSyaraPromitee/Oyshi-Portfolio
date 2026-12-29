@@ -31,12 +31,13 @@
 .sheet__rows { margin: 0; }
 .sheet__rows div {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  align-items: center;
   gap: 1rem;
   padding: 0.8rem 0;
   border-bottom: 1px solid rgba(27, 20, 22, 0.16);
 }
-.sheet__rows dt { font-size: 0.85rem; color: #7a6168; }
+.sheet__rows dt { display: grid; color: #7a6168; }
 .sheet__rows dd { margin: 0; font-family: var(--display); font-size: 1.25rem; font-weight: 500; overflow-wrap: anywhere; }
 .sheet__rows a { border-bottom: 1px solid transparent; transition: border-color 0.3s; }
 .sheet__rows a:hover { border-color: #1b1416; }
@@ -44,8 +45,10 @@
 .sheet__btn {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 1.2rem;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0.8rem;
   border: 1px solid #1b1416;
   border-radius: 999px;
   font-size: 0.95rem;
@@ -69,5 +72,4 @@
 
 @media (max-width: 560px) {
   .sheet { rotate: 0deg; }
-  .sheet__rows div { grid-template-columns: 1fr; gap: 0.1rem; }
 }

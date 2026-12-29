@@ -1,7 +1,7 @@
-/* The "three acts" index under the hero. Each row links to a section. */
+/* The posters under the hero. Each one links to a section. */
 export const acts = [
-  { id: 'screen', title: 'Screen', href: '#work', text: 'Hoichoi Original Headline, the feature film Aparna, brand films' },
-  { id: 'stage', title: 'Stage', href: '#theatre', text: 'Theatre at Jagannath University, dance drama and Shakuntala' },
-  { id: 'studio', title: 'Studio', href: '#shoots', text: 'Modelling, editorial photoshoots, headshots and character makeup' },
-  { id: 'rap', title: 'Rap', href: '#rapper', text: 'Her rap era, from the recording booth to the streets' },
+  { id: 'screen', title: 'Screen', href: '#work', text: 'Hoichoi series Headline, the film Aparna and commercial work' },
+  { id: 'stage', title: 'Stage', href: '#theatre', text: 'Theatre, dance drama and Shakuntala' },
+  { id: 'studio', title: 'Studio', href: '#shoots', text: 'Modelling, photoshoots, headshots and makeup looks' },
+  { id: 'rap', title: 'Rap', href: '#rapper', text: 'Her rap photos, from the studio to the street' },
 ];

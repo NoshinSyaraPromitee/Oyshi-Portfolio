@@ -6,10 +6,10 @@ export const categories = [
   { id: 'reality', label: 'Reality Shows', ratio: 'landscape' },
   { id: 'talk', label: 'Talk Shows', ratio: 'landscape' },
 
-  { id: 'ads', label: 'Brand Films', ratio: 'landscape' },
+  { id: 'ads', label: 'Commercial Work', ratio: 'landscape' },
   { id: 'movies', label: 'Movies', ratio: 'portrait' },
   { id: 'youtube', label: 'YouTube Series', ratio: 'landscape' },
-  { id: 'print', label: 'Print Campaigns', ratio: 'portrait' },
+  { id: 'print', label: 'Print Ads', ratio: 'portrait' },
   { id: 'posters', label: 'Posters', ratio: 'portrait' },
 ];
 
@@ -38,7 +38,7 @@ export const extra = {
   ],
   youtube: [],
   print: [
-    { title: 'Drinko', year: 'Print Campaign', role: 'Model', meta: 'Summer drinks campaign', platform: 'Drinko', image: cld2('v1798555995/drinko_advertising.jpg', 900), link: '' },
+    { title: 'Drinko', year: 'Print Ad', role: 'Model', meta: 'Summer drinks ad', platform: 'Drinko', image: cld2('v1798555995/drinko_advertising.jpg', 900), link: '' },
   ],
   posters: [
     { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751667/Aparna.jpg', 900), link: '' },

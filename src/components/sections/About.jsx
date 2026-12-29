@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Reveal from '../ui/Reveal';
 import Cutout from '../ui/Cutout';
 import SectionTitle from '../ui/SectionTitle';
+import { responsive } from '../../utils/cld';
 import { useContent } from '../../content/ContentContext';
 
 export default function About() {
@@ -26,7 +27,7 @@ export default function About() {
             </svg>
             <div className="mirror__glass">
               {photos.map(([name, photo]) => (
-                <img key={name} src={photo.src} alt={`${firstName} as ${name.toLowerCase()}`} aria-hidden={look !== name} loading="lazy" className={look === name ? 'is-on' : ''} />
+                <img key={name} {...responsive(photo.src, '(max-width: 900px) 80vw, 30rem')} alt={`${firstName} as ${name.toLowerCase()}`} aria-hidden={look !== name} loading="lazy" className={look === name ? 'is-on' : ''} />
               ))}
             </div>
             <div className={`mirror__her ${look === 'Actress' ? 'is-on' : ''}`} aria-hidden={look !== 'Actress'}>

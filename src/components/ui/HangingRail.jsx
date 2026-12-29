@@ -1,8 +1,7 @@
 import ArrowButton from './ArrowButton';
 import useHangRail from '../../hooks/useHangRail';
+import { responsive } from '../../utils/cld';
 import { fallback } from '../../utils/fallback';
-
-const small = (src) => src.replace(/w_\d+/, 'w_800');
 
 export default function HangingRail({ title, photos, onOpen }) {
   const { track, edges, slide, handlers } = useHangRail(photos.length);
@@ -21,7 +20,7 @@ export default function HangingRail({ title, photos, onOpen }) {
           {photos.map((p, i) => (
             <button key={`${p.src}-${i}`} className="rail__print" onClick={() => onOpen(i)} aria-label={`Open ${p.title || 'photo'}`}>
               <span className="rail__paper">
-                <img src={small(p.src)} alt={p.title || ''} loading="lazy" draggable="false" onError={fallback()} />
+                <img {...responsive(p.src, '320px')} alt={p.title || ''} loading="lazy" draggable="false" onError={fallback()} />
                 {p.title && <span className="rail__name">{p.title}</span>}
               </span>
             </button>

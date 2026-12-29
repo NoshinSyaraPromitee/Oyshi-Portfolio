@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Reveal from '../ui/Reveal';
 import SectionTitle from '../ui/SectionTitle';
 import ReelScreen from '../ui/ReelScreen';
+import Icon from '../ui/Icon';
 import ReelItem from '../ui/ReelItem';
 import { useContent } from '../../content/ContentContext';
 import { drive } from '../../utils/drive';
@@ -34,8 +35,8 @@ export default function Showreel() {
                 <h3>{item.title}</h3>
                 {(item.role || item.meta) && <p>{dot(item.role, item.meta)}</p>}
               </div>
-              <a className="reel__open eyebrow" href={drive.view(item.id)} target="_blank" rel="noreferrer">
-                Open in Drive
+              <a className="arrow-btn" href={drive.view(item.id)} target="_blank" rel="noreferrer" aria-label="Open the video in Google Drive">
+                <Icon name="open" />
               </a>
             </div>
           </Reveal>

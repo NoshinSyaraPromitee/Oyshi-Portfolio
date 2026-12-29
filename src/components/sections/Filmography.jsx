@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SectionTitle from '../ui/SectionTitle';
 import Tabs from '../ui/Tabs';
 import WorkCard from '../ui/WorkCard';
@@ -44,7 +44,7 @@ export default function Filmography() {
     <section className="section filmography" id="work">
       <div className="container">
         <div className="filmography__head">
-          <SectionTitle title="Filmography" />
+          <SectionTitle title="Her Work" />
           <Tabs items={activeCategories} active={current.id} onChange={setActive} />
         </div>
         <div key={current.id} ref={track} className={`work-track work-track--${current.ratio}`} onScroll={measure}>

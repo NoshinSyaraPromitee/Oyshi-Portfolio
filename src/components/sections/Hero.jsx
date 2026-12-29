@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="hero__figure">
         {looks.map((l, i) => (
           <div key={l.src} className={`hero__look ${i === look ? 'is-on' : ''}`} aria-hidden={i !== look}>
-            <Cutout src={l.src} alt={`${fullName}, ${l.title}`} glow={false} fade />
+            <Cutout src={l.src} alt={`${fullName}, ${l.title}`} glow={false} fade priority={i ? 'low' : 'high'} />
           </div>
         ))}
       </div>
@@ -55,8 +55,8 @@ export default function Hero() {
         <p className="eyebrow">{fullName}</p>
         <p className="hero__tagline">{tagline}</p>
         <div className="hero__actions">
-          <Button href="#reel">Watch Showreel</Button>
-          <Button href="#contact" variant="ghost">Contact Me</Button>
+          <Button href="#reel" icon="play">Showreel</Button>
+          <Button href="#contact" variant="ghost" icon="mail">Contact Me</Button>
         </div>
       </div>
 

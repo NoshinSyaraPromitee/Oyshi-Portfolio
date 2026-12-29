@@ -1,7 +1,8 @@
-﻿.btn {
+.btn {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
   overflow: hidden;
   padding: 0.95rem 1.8rem;
   border: 1px solid var(--gold);
@@ -10,7 +11,7 @@
   text-transform: uppercase;
   transition: color 0.5s var(--ease), background 0.5s var(--ease);
 }
-.btn span { position: relative; z-index: 1; }
+.btn span, .btn svg { position: relative; z-index: 1; }
 .btn--solid { background: linear-gradient(100deg, var(--gold), var(--champagne)); color: var(--noir); }
 .btn--ghost { color: var(--champagne); }
 .btn--ghost:hover { background: var(--gold); color: var(--noir); }

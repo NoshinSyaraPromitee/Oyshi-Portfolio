@@ -1,4 +1,5 @@
-﻿import { useContent } from '../../content/ContentContext';
+import Icon from '../ui/Icon';
+import { useContent } from '../../content/ContentContext';
 
 export default function Footer() {
   const profile = useContent('profile');
@@ -6,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <span className="footer__name">{profile.fullName}</span>
-        <a href="#home" className="eyebrow footer__top">Back to top</a>
+        <a href="#home" className="arrow-btn" aria-label="Back to top"><Icon name="up" /></a>
       </div>
     </footer>
   );

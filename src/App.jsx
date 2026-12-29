@@ -27,7 +27,7 @@ export default function App() {
         <Acts />
         <Showreel />
         <About />
-        <PhotoSection name="headshots" title="Headshots" cols={4} />
+        <PhotoSection name="headshots" title="Headshots" cols={3} />
         <Filmography />
         <Rapper />
         <PhotoSection name="modelling" title="Modelling" cols={5} />

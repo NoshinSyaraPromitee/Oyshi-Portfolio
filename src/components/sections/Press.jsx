@@ -1,7 +1,9 @@
-﻿import Reveal from '../ui/Reveal';
+import Reveal from '../ui/Reveal';
 import SectionTitle from '../ui/SectionTitle';
+import Icon from '../ui/Icon';
 import Lightbox from '../ui/Lightbox';
 import useLightbox from '../../hooks/useLightbox';
+import { responsive } from '../../utils/cld';
 import { fallback } from '../../utils/fallback';
 import { useContent } from '../../content/ContentContext';
 
@@ -20,14 +22,15 @@ export default function Press() {
           <Reveal className="press__feature">
             {press.image && (
               <button className="press__image" onClick={() => lightbox.open(0)} aria-label={`Open ${press.source} feature`}>
-                <img src={press.image} alt={`${press.source} feature`} loading="lazy" onError={fallback()} />
-                {press.source && <span className="press__source eyebrow">As featured in {press.source}</span>}
+                <img {...responsive(press.image, '(max-width: 900px) 100vw, 50vw')} alt={`${press.source} feature`} loading="lazy" onError={fallback()} />
+                {press.source && <span className="press__source eyebrow">From {press.source}</span>}
               </button>
             )}
             {press.quote && <blockquote className="press__quote">&ldquo;{press.quote}&rdquo;</blockquote>}
             {press.link && (
               <a className="btn btn--ghost" href={press.link} target="_blank" rel="noreferrer">
-                <span>Read the full feature</span>
+                <span>Read more</span>
+                <Icon name="open" size={18} />
               </a>
             )}
           </Reveal>

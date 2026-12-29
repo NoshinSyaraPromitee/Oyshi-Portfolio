@@ -1,11 +1,12 @@
-﻿import { useContent } from '../../content/ContentContext';
+import { responsive } from '../../utils/cld';
+import { useContent } from '../../content/ContentContext';
 
 export default function Marquee() {
   const { moments = [] } = useContent('marquee') || {};
   const modelling = useContent('modelling') || [];
   if (!moments.length) return null;
 
-  const photos = modelling.map((p) => p.src.replace(/w_\d+/, 'w_400'));
+  const photos = modelling.map((p) => p.src);
   const frames = moments.flatMap((text, i) => [
     ...(photos.length ? [{ type: 'photo', src: photos[i % photos.length] }] : []),
     { type: 'text', text },
@@ -18,7 +19,7 @@ export default function Marquee() {
         {row.map((f, i) =>
           f.type === 'photo' ? (
             <div key={i} className="filmstrip__frame filmstrip__frame--photo">
-              <img src={f.src} alt="" loading="lazy" />
+              <img {...responsive(f.src, '200px')} alt="" loading="lazy" />
             </div>
           ) : (
             <div key={i} className="filmstrip__frame filmstrip__frame--text">

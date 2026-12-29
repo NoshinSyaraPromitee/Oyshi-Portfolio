@@ -11,8 +11,15 @@
 }
 .hero__film { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s; }
 .hero__film.is-on { opacity: 1; }
-/* see-through black over the set: the first number is behind her, the second is the edges */
-.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(55% 75% at 50% 45%, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)); }
+/* the main light falls on her from above; the vignette darkens towards the edges (last number is the corners) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 180deg at 50% -18%, rgba(255, 236, 208, 0.34), transparent 17deg 343deg, rgba(255, 236, 208, 0.34)),
+    radial-gradient(62% 80% at 50% 46%, rgba(12, 2, 14, 0.2) 20%, rgba(12, 2, 14, 0.66) 62%, rgba(8, 1, 10, 0.93));
+}
 /* melts the picture into the page below it */
 .hero::after {
   content: '';
@@ -72,10 +79,10 @@
   content: '';
   position: absolute;
   inset: -4% -12% 0;
-  background: radial-gradient(50% 50% at 50% 42%, rgba(255, 232, 200, 0.5), color-mix(in srgb, var(--glow-1) 22%, transparent) 55%, transparent);
+  background: radial-gradient(50% 50% at 50% 38%, rgba(255, 236, 208, 0.72), color-mix(in srgb, var(--glow-1) 22%, transparent) 55%, transparent);
 }
 /* the lamps light her from both sides */
-.hero__figure .cutout { filter: brightness(1.06) contrast(1.04) drop-shadow(-1px 0 1px rgba(255, 232, 200, 0.6)) drop-shadow(1px 0 1px rgba(255, 232, 200, 0.6)) drop-shadow(0 0 34px rgba(255, 214, 170, 0.45)); }
+.hero__figure .cutout { filter: brightness(1.12) contrast(1.05) drop-shadow(-1px 0 1px rgba(255, 232, 200, 0.6)) drop-shadow(1px 0 1px rgba(255, 232, 200, 0.6)) drop-shadow(0 0 34px rgba(255, 214, 170, 0.45)); }
 
 .hero__meta {
   position: absolute;

@@ -16,12 +16,13 @@ export const modelling = [
   { type: 'image', src: cld('v1791988075/studio-4.jpg'), title: 'Star Hunt', label: 'Grooming Round' },
 ];
 
-/* Replace these with your headshot Cloudinary links */
 export const headshots = [
-  { type: 'image', src: cld('headshot-1.jpg', 1000), title: 'Natural', label: 'Headshot' },
-  { type: 'image', src: cld('headshot-2.jpg', 1000), title: 'Commercial', label: 'Headshot' },
-  { type: 'image', src: cld('headshot-3.jpg', 1000), title: 'Theatrical', label: 'Headshot' },
-  { type: 'image', src: cld('headshot-4.jpg', 1000), title: 'Profile', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567243/headshot_natural.jpg'), title: 'Natural', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567243/headshot_dramatic.jpg'), title: 'Dramatic', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567244/headshot_warm.jpg'), title: 'Warm', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567245/headshot_intense.jpg'), title: 'Intense', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567245/headshot_glamour.jpg'), title: 'Glamour', label: 'Headshot' },
+  { type: 'image', src: cld2('v1798567246/headshot_traditional.jpg'), title: 'Traditional', label: 'Headshot' },
 ];
 
 const album = (id, label, count, more = []) => ({

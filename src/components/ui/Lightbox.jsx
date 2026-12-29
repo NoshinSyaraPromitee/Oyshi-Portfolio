@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import ArrowButton from './ArrowButton';
+import Icon from './Icon';
 import { fallback } from '../../utils/fallback';
 
 export default function Lightbox({ item, close, next, prev }) {
@@ -35,8 +36,8 @@ export default function Lightbox({ item, close, next, prev }) {
           </div>
         </div>
       </div>
-      <button className="lightbox__close eyebrow" onClick={close} aria-label="Close">
-        Close
+      <button className="lightbox__close arrow-btn" onClick={close} aria-label="Close">
+        <Icon name="close" />
       </button>
     </div>
   );

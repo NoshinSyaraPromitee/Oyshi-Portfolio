@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { drive } from '../../utils/drive';
 import { fallback } from '../../utils/fallback';
 
@@ -16,9 +17,7 @@ export default function ReelScreen({ item, playing, onPlay }) {
         <button className="reel-screen__poster" onClick={onPlay} aria-label={`Play ${item.title}`}>
           <img src={drive.thumb(item.id)} alt="" onError={fallback()} />
           <span className="reel-screen__play">
-            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
-              <path d="M8 5.5v13l11-6.5z" />
-            </svg>
+            <Icon name="play" size={26} />
           </span>
         </button>
       )}

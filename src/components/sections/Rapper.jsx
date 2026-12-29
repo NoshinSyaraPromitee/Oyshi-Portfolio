@@ -2,9 +2,11 @@ import { useState } from 'react';
 import Reveal from '../ui/Reveal';
 import SectionTitle from '../ui/SectionTitle';
 import PhotoTile from '../ui/PhotoTile';
+import Icon from '../ui/Icon';
 import HangingRail from '../ui/HangingRail';
 import Lightbox from '../ui/Lightbox';
 import useLightbox from '../../hooks/useLightbox';
+import { responsive } from '../../utils/cld';
 import { fallback } from '../../utils/fallback';
 import { toVideo } from '../../utils/video';
 import { useContent } from '../../content/ContentContext';
@@ -41,11 +43,11 @@ export default function Rapper() {
                 disabled={!video}
                 aria-label={video ? 'Play rap video' : 'Rap video coming soon'}
               >
-                {cover && <img src={cover} alt="Oyshi recording in the studio" onError={fallback()} />}
+                {cover && <img {...responsive(cover, '(max-width: 860px) 100vw, 60vw')} loading="lazy" alt="Oyshi recording in the studio" onError={fallback()} />}
                 <span className="rapper__eq" aria-hidden="true"><i /><i /><i /><i /><i /></span>
                 {video ? (
                   <span className="rapper__play">
-                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                    <Icon name="play" size={28} />
                   </span>
                 ) : (
                   <span className="rapper__soon">Video coming soon</span>
@@ -61,13 +63,13 @@ export default function Rapper() {
         </div>
 
         {video && (
-          <a className="rapper__open eyebrow" href={video.open} target="_blank" rel="noreferrer">Open the video</a>
+          <a className="rapper__open arrow-btn" href={video.open} target="_blank" rel="noreferrer" aria-label="Open the video"><Icon name="open" /></a>
         )}
 
         {rest.length > 0 && (
           <div className="rapper__more">
             <HangingRail
-              title={<h3 className="rapper__more-title">More from her rap era</h3>}
+              title={<h3 className="rapper__more-title">More rap photos</h3>}
               photos={rest}
               onOpen={(i) => lightbox.open(i + 1)}
             />

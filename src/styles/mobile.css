@@ -9,9 +9,6 @@
   .reel-item__text small, .media-tile__caption small, .work-card__platform { font-size: 0.75rem; letter-spacing: 0.08em; }
   .eyebrow { font-size: 0.8rem; letter-spacing: 0.16em; }
   .media-tile__caption { opacity: 1; transform: none; font-size: 1.2rem; left: 0.9rem; right: 0.9rem; }
-  .sheet__links { display: grid; grid-template-columns: 1fr 1fr; }
-  .sheet__btn { justify-content: center; }
-  .sheet__btn--solid { grid-column: 1 / -1; }
 }
 
 @media (max-width: 480px) {

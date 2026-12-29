@@ -1,3 +1,5 @@
+import Icon from './Icon';
+import { responsive } from '../../utils/cld';
 import { fallback } from '../../utils/fallback';
 
 export default function WorkCard({ work, ratio, index }) {
@@ -8,9 +10,9 @@ export default function WorkCard({ work, ratio, index }) {
   return (
     <Wrap className={`work-card work-card--${ratio}`} style={{ animationDelay: `${index * 90}ms` }} {...linkProps}>
       <div className="work-card__media">
-        <img src={image} alt={title} loading="lazy" onError={fallback()} />
+        <img {...responsive(image, '(max-width: 640px) 84vw, 440px')} alt={title} loading="lazy" onError={fallback()} />
         <span className="work-card__platform">{platform}</span>
-        {link && <span className="work-card__play">Watch</span>}
+        {link && <span className="work-card__play"><Icon name="play" /></span>}
       </div>
       <div className="work-card__body">
         <span className="eyebrow">{year}</span>

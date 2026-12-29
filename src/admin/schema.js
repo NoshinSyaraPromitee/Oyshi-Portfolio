@@ -23,7 +23,7 @@ export const CATEGORY_OPTIONS = [
   { value: 'tv', label: 'Web and TV Series' },
   { value: 'reality', label: 'Reality Shows' },
 
-  { value: 'ads', label: 'Brand Films (advertisements)' },
+  { value: 'ads', label: 'Commercial Work' },
   { value: 'movies', label: 'Movies' },
   { value: 'youtube', label: 'YouTube Series' },
 ];
@@ -141,7 +141,7 @@ export const pages = [
               { path: 'id', type: 'drive', label: 'Google Drive link', help: 'In Drive: Share, set to "Anyone with the link", then Copy link and paste it here.' },
               { path: 'title', type: 'text', label: 'Title' },
               { path: 'category', type: 'select', label: 'Show under', options: CATEGORY_OPTIONS },
-              { path: 'type', type: 'text', label: 'Type', placeholder: 'e.g. Web Series, Advertisement' },
+              { path: 'type', type: 'text', label: 'Type', placeholder: 'e.g. Web Series, Commercial Work' },
               { path: 'platform', type: 'text', label: 'Channel or brand', placeholder: 'e.g. Hoichoi' },
               { path: 'role', type: 'text', label: 'Her role' },
               { path: 'meta', type: 'text', label: 'Details' },

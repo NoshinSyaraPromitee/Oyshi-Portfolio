@@ -2,7 +2,17 @@ import { useEffect, useState } from 'react';
 import { useRive } from '@rive-app/react-canvas';
 import { useContent, useContentReady } from '../../content/ContentContext';
 
-const MIN_TIME = 2200;
+/* The full opening plays once per visit; a reload gets a short one. */
+const seen = () => {
+  try {
+    if (sessionStorage.getItem('opened')) return true;
+    sessionStorage.setItem('opened', '1');
+  } catch {
+    /* storage blocked: play the full opening */
+  }
+  return false;
+};
+const MIN_TIME = seen() ? 300 : 2200;
 const MAX_TIME = 8000;
 
 export default function Loader() {

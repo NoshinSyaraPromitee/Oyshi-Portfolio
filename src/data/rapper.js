@@ -8,7 +8,7 @@ const photo = (file, title) => ({ type: 'image', src: cld2(file), title, label: 
   video: paste her rap video link (Google Drive, YouTube or Facebook) when it is ready.
 */
 export const rapper = {
-  tagline: 'Her rap era: from the recording booth to the streets.',
+  tagline: 'Her rap side, from the studio to the street.',
   video: '',
   cover: cld2('v1798556512/rapper_studio.jpg', 1600),
   photos: [

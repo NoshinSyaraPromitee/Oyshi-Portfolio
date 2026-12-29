@@ -5,10 +5,10 @@ export const profile = {
   lastName: 'Oyshi',
   fullName: 'Sadiya Tabassum Oyshi',
   since: 'Born for the spotlight',
-  tagline: 'Actress, model and theatre artist bringing stage-trained depth to every frame.',
+  tagline: 'Actress, model and theatre artist. She brings the stage to every role.',
   bio: [
-    'Sadiya Tabassum Oyshi is an actress and model whose work spans films, television dramas, YouTube series and brand films. A student of Theatre at Jagannath University, she brings the discipline and presence of the stage to every role she takes on.',
-    'Audiences also know her from television reality shows, while her face fronts advertisements, posters, fashion campaigns and editorial photoshoots that celebrate elegance, culture and modern femininity.',
+    'Sadiya Tabassum Oyshi is an actress and model. She works in films, TV dramas, YouTube series and commercial work. She studies Theatre at Jagannath University, and she uses what she learns on stage in every role.',
+    'People also know her from TV reality shows. You can see her in ads, posters, fashion photos and photoshoots.',
   ],
   education: {
     label: 'Education',
