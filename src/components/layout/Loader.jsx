@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useRive } from '@rive-app/react-canvas';
+import { RuntimeLoader, useRive } from '@rive-app/react-canvas';
+import riveEngine from '@rive-app/canvas/rive.wasm?url';
 import { useContent, useContentReady } from '../../content/ContentContext';
+
+/* The Rive engine comes from our own site, so the browser can cache it with everything else. */
+RuntimeLoader.setWasmUrl(riveEngine);
 
 /* The full opening plays once per visit; a reload gets a short one. */
 const seen = () => {
@@ -12,7 +16,7 @@ const seen = () => {
   }
   return false;
 };
-const MIN_TIME = seen() ? 300 : 2200;
+const MIN_TIME = seen() ? 300 : 3000;
 const MAX_TIME = 8000;
 
 export default function Loader() {
@@ -22,7 +26,7 @@ export default function Loader() {
   const [minDone, setMinDone] = useState(false);
   const [timedOut, setTimedOut] = useState(false);
   const [gone, setGone] = useState(false);
-  const { RiveComponent } = useRive({ src: '/animation/film.riv', autoplay: true });
+  const { rive, RiveComponent } = useRive({ src: '/animation/film.riv', autoplay: true });
 
   useEffect(() => {
     const onLoad = () => setPageLoaded(true);
@@ -50,10 +54,16 @@ export default function Loader() {
 
   return (
     <div className={`loader ${hiding ? 'loader--hide' : ''}`} aria-hidden="true">
-      <div className="loader__anim">
-        <RiveComponent />
+      <i className="curtain__drape curtain__drape--left" />
+      <i className="curtain__drape curtain__drape--right" />
+      <i className="loader__beam loader__beam--left" />
+      <i className="loader__beam loader__beam--right" />
+      <div className="loader__stage">
+        <div className={`loader__clapper ${rive ? 'is-on' : ''}`}>
+          <RiveComponent />
+        </div>
+        <p className="loader__name">{profile.fullName}</p>
       </div>
-      <p className="loader__name eyebrow">{profile.fullName}</p>
     </div>
   );
 }
