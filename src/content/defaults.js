@@ -1,4 +1,4 @@
-﻿import { profile } from '../data/profile';
+import { profile } from '../data/profile';
 import { reel } from '../data/reel';
 import { categories, extra } from '../data/works';
 import { modelling, headshots, albums } from '../data/gallery';
@@ -7,6 +7,7 @@ import { costars, theatre } from '../data/stage';
 import { competitions } from '../data/competitions';
 import { press } from '../data/press';
 import { marquee } from '../data/marquee';
+import { rapper } from '../data/rapper';
 
 /*
   Everything the editor can change.
@@ -25,6 +26,7 @@ export const defaults = {
   costars,
   competitions,
   press,
+  rapper,
 };
 
 export const sections = [
@@ -32,6 +34,7 @@ export const sections = [
   { key: 'marquee', label: 'Film strip' },
   { key: 'reel', label: 'Showreel videos' },
   { key: 'works', label: 'Work: movies, posters, tabs' },
+  { key: 'rapper', label: 'Rapper' },
   { key: 'headshots', label: 'Headshots' },
   { key: 'modelling', label: 'Modelling' },
   { key: 'albums', label: 'Photoshoots' },

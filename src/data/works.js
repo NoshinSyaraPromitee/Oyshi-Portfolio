@@ -1,7 +1,10 @@
-﻿import { drive } from '../utils/drive';
+import { drive } from '../utils/drive';
 
 const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
 const cld = (path, width = 900) => `${CLD}/f_auto,q_auto,w_${width}/${path}`;
+
+const CLD2 = 'https://res.cloudinary.com/nwq5sdgj/image/upload';
+const cld2 = (path, width = 900) => `${CLD2}/f_auto,q_auto,w_${width}/${path}`;
 
 export const categories = [
   { id: 'tv', label: 'Web and TV Series', ratio: 'landscape' },
@@ -11,6 +14,7 @@ export const categories = [
   { id: 'ads', label: 'TVC and Ads', ratio: 'landscape' },
   { id: 'movies', label: 'Movies', ratio: 'portrait' },
   { id: 'youtube', label: 'YouTube Series', ratio: 'landscape' },
+  { id: 'print', label: 'Print Ads', ratio: 'portrait' },
   { id: 'posters', label: 'Posters', ratio: 'portrait' },
 ];
 
@@ -38,6 +42,9 @@ export const extra = {
     },
   ],
   youtube: [],
+  print: [
+    { title: 'Drinko', year: 'Print Campaign', role: 'Model', meta: 'Summer drinks campaign', platform: 'Drinko', image: cld2('v1798555995/drinko_advertising.jpg'), link: '' },
+  ],
   posters: [
     { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751667/Aparna.jpg'), link: '' },
     { title: 'APARNA', year: 'Poster', role: '', meta: '', platform: 'Poster', image: cld('v1792751718/aparna_2.jpg'), link: '' },

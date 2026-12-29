@@ -1,0 +1,93 @@
+.rapper {
+  background:
+    radial-gradient(60% 50% at 85% 10%, rgba(185, 120, 138, 0.16), transparent 70%),
+    radial-gradient(50% 40% at 10% 90%, rgba(70, 130, 160, 0.12), transparent 70%),
+    var(--noir);
+}
+.rapper__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.rapper__head .section-title { margin: 0; }
+.rapper__tagline {
+  max-width: 26rem;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--champagne);
+}
+
+.rapper__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--noir-3);
+}
+.rapper__stage::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+  border: 1px solid rgba(230, 207, 174, 0.25);
+  pointer-events: none;
+}
+.rapper__stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+.rapper__poster { position: absolute; inset: 0; width: 100%; padding: 0; cursor: pointer; }
+.rapper__poster:disabled { cursor: default; }
+.rapper__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  filter: brightness(0.8) contrast(1.05);
+  transition: transform 1.4s var(--ease), filter 0.8s;
+}
+.rapper__poster:hover img { transform: scale(1.03); filter: brightness(0.95); }
+.rapper__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 5.5rem;
+  height: 5.5rem;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--champagne);
+  color: var(--champagne);
+  background: rgba(12, 10, 11, 0.45);
+  backdrop-filter: blur(6px);
+  transition: background 0.5s, color 0.5s;
+}
+.rapper__poster:hover .rapper__play { background: var(--gold); color: var(--noir); }
+.rapper__soon {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.6rem;
+  z-index: 3;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--champagne);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: rgba(12, 10, 11, 0.55);
+  backdrop-filter: blur(6px);
+}
+.rapper__open { display: inline-block; margin-top: 1rem; color: var(--champagne); }
+.rapper__photos { margin-top: 2.5rem; }
+
+@media (max-width: 760px) {
+  .rapper__stage { aspect-ratio: 4 / 5; }
+  .rapper__play { width: 4.4rem; height: 4.4rem; }
+}

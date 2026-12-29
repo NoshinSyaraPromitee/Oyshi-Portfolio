@@ -1,4 +1,4 @@
-﻿import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles/tokens.css';
@@ -16,6 +16,7 @@ import './styles/awards.css';
 import './styles/loader.css';
 import './styles/filmstrip.css';
 import './styles/press.css';
+import './styles/rapper.css';
 
 const Admin = lazy(() => import('./admin/Admin'));
 const isAdmin = window.location.hash.startsWith('#/admin');

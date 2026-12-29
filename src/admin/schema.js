@@ -1,4 +1,4 @@
-﻿/*
+/*
   What the editor shows, page by page.
   Only these fields are editable; everything technical stays hidden.
 */
@@ -62,18 +62,6 @@ export const pages = [
           { path: 'since', type: 'text', label: 'Small text beside the photo' },
           { path: 'education.subject', type: 'text', label: 'Studying' },
           { path: 'education.institute', type: 'text', label: 'University' },
-          {
-            path: 'stats',
-            type: 'cards',
-            label: 'Numbers',
-            help: 'For example: 04 and "TVCs and Ads".',
-            addLabel: 'Add a number',
-            template: { value: '', label: '' },
-            fields: [
-              { path: 'value', type: 'text', label: 'Number' },
-              { path: 'label', type: 'text', label: 'What it counts' },
-            ],
-          },
         ],
       },
       {
@@ -111,6 +99,18 @@ export const pages = [
         title: 'Photoshoots',
         help: 'Each album becomes a tab in the Photoshoots section.',
         fields: [{ path: '', type: 'groups', nameKey: 'label', nameLabel: 'Album name', addLabel: 'Add an album', itemName: 'album', captions: [] }],
+      },
+      {
+        id: 'rapper',
+        key: 'rapper',
+        title: 'Rapper',
+        help: 'Her rap section. Paste the video link when it is ready.',
+        fields: [
+          { path: 'video', type: 'text', label: 'Rap video link', placeholder: 'Google Drive, YouTube or Facebook link', help: 'In Drive: Share, set to "Anyone with the link", then Copy link.' },
+          { path: 'tagline', type: 'textarea', label: 'Short line' },
+          { path: 'cover', type: 'image', label: 'Cover photo', help: 'Shown before the video plays.' },
+          { path: 'photos', type: 'photos', label: 'Photos', captions: photoCaptions, template: { label: 'Rapper' } },
+        ],
       },
       { id: 'makeup', key: 'makeup', title: 'Makeup', fields: [{ path: '', type: 'photos', captions: photoCaptions }] },
       { id: 'theatre', key: 'theatre', title: 'Theatre', fields: [{ path: '', type: 'photos', captions: photoCaptions }] },
@@ -170,6 +170,13 @@ export const pages = [
             template: { year: 'Poster', role: '', meta: '', platform: 'Poster', link: '' },
           },
         ],
+      },
+      {
+        id: 'print',
+        key: 'works',
+        title: 'Print ads',
+        help: 'Brand photo campaigns, shown in the Print Ads tab.',
+        fields: [{ path: 'extra.print', type: 'cards', addLabel: 'Add a print ad', template: workTemplate, fields: workFields }],
       },
       {
         id: 'talk',

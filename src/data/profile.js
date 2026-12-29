@@ -1,4 +1,4 @@
-﻿import { image } from '../utils/image';
+import { image } from '../utils/image';
 
 export const profile = {
   firstName: 'Sadiya',
@@ -16,12 +16,6 @@ export const profile = {
     institute: 'Jagannath University, Dhaka',
     url: 'https://www.facebook.com/Jagannath.University.Dhaka',
   },
-  stats: [
-    { value: '01', label: 'Hoichoi Original' },
-    { value: '01', label: 'Reality Show' },
-    { value: '02', label: 'OVCs' },
-    { value: '04', label: 'TVCs and Ads' },
-  ],
   cutouts: {
     hero: image('cutouts/hero.png', 1400),
     about: image('cutouts/about.png', 1200),
@@ -43,6 +37,7 @@ export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'headshots', primary: true, label: 'Headshots' },
   { id: 'work', primary: true, label: 'Work' },
+  { id: 'rapper', label: 'Rapper' },
   { id: 'modelling', label: 'Modelling' },
   { id: 'shoots', label: 'Photoshoots' },
   { id: 'makeup', label: 'Makeup' },

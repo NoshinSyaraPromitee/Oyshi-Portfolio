@@ -1,7 +1,10 @@
-﻿import { image } from '../utils/image';
+import { image } from '../utils/image';
 
 const CLD = 'https://res.cloudinary.com/qovsfjpy/image/upload';
 const cld = (path, width = 1400) => `${CLD}/f_auto,q_auto,w_${width}/${path}`;
+
+const CLD2 = 'https://res.cloudinary.com/nwq5sdgj/image/upload';
+const cld2 = (path, width = 1400) => `${CLD2}/f_auto,q_auto,w_${width}/${path}`;
 
 const shootPhoto = (album, n) => image(`shoots/${album}-${n}.jpg`);
 
@@ -26,20 +29,21 @@ export const headshots = [
   { type: 'image', src: cld('headshot-4.jpg', 1000), title: 'Profile', label: 'Headshot' },
 ];
 
-const album = (id, label, count) => ({
+const album = (id, label, count, more = []) => ({
   id,
   label,
-  photos: Array.from({ length: count }, (_, i) => ({
-    src: shootPhoto(id, i + 1),
-    title: label,
-  })),
+  photos: [
+    ...Array.from({ length: count }, (_, i) => ({ src: shootPhoto(id, i + 1), title: label })),
+    ...more.map((file) => ({ src: cld2(file), title: label })),
+  ],
 });
 
 export const albums = [
   album('noir', 'Studio Noir', 11),
   album('starhunt', 'Star Hunt Glam', 7),
-  album('saree', 'Saree Stories', 5),
+  album('saree', 'Saree Stories', 5, ['v1798555996/tranditional.jpg']),
   album('white', 'In White', 7),
+  album('western', 'White Western', 0, ['v1798555993/whiste_wester_elegant.jpg', 'v1798555994/white_western_fiesce.jpg', 'v1798555995/White_western.jpg']),
   album('denim', 'Stage and Denim', 5),
   album('candid', 'Candid Light', 6),
 ];

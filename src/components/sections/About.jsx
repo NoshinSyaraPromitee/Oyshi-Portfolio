@@ -1,11 +1,11 @@
-﻿import Reveal from '../ui/Reveal';
+import Reveal from '../ui/Reveal';
 import Cutout from '../ui/Cutout';
 import SectionTitle from '../ui/SectionTitle';
 import { useContent } from '../../content/ContentContext';
 
 export default function About() {
   const profile = useContent('profile');
-  const { firstName, fullName, bio, education, stats, cutouts, since } = profile;
+  const { firstName, fullName, bio, education, cutouts, since } = profile;
 
   return (
     <section className="section about" id="about">
@@ -30,14 +30,6 @@ export default function About() {
             <a href={education.url} target="_blank" rel="noreferrer" className="gold-text">
               {education.institute}
             </a>
-          </Reveal>
-          <Reveal className="about__stats" delay={260}>
-            {stats.map((s) => (
-              <div key={s.label}>
-                <strong className="gold-text">{s.value}</strong>
-                <span>{s.label}</span>
-              </div>
-            ))}
           </Reveal>
           <Reveal as="p" className="about__signature" delay={380}>
             {fullName}
